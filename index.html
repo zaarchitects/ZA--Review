@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Z A ARCHITECT'S</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --card: #ffffff;
+      --text: #1c1c1c;
+      --muted: #6b6862;
+      --accent: #1f1f1f;
+      --accent-hover: #383838;
+      --border: #e5e1d8;
+      --tag-bg: #f0ede6;
+      --tag-active: #1c1c1c;
+      --tag-active-text: #ffffff;
+      --success: #1f6f43;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 40px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-top: 5px;
+      text-transform: uppercase;
+    }
+
+    .stars {
+      margin-top: 10px;
+      color: #d4a017;
+      font-size: 18px;
+      letter-spacing: 3px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .tag.active {
+      background: var(--tag-active);
+      color: var(--tag-active-text);
+      border-color: var(--tag-active);
+    }
+
+    .review-box {
+      width: 100%;
+      min-height: 125px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+      background: #faf9f7;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .review-box:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 12px;
+      background: var(--tag-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 15px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .status {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--success);
+      margin-top: 10px;
+      min-height: 18px;
+      font-weight: 500;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 18px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="brand">Z A ARCHITECT'S</div>
+        <div class="sub">Architecture • Interior • Planning</div>
+        <div class="stars">★★★★★</div>
+      </div>
+
+      <span class="section-label">1. Select what you liked (tap 1 or more):</span>
+      <div class="tags" id="tagContainer">
+        <div class="tag active" data-key="elevation">3D Elevation</div>
+        <div class="tag" data-key="interior">Interior Design</div>
+        <div class="tag" data-key="planning">House Planning</div>
+        <div class="tag" data-key="vastu">Vastu Planning</div>
+        <div class="tag" data-key="commercial">Commercial Design</div>
+        <div class="tag" data-key="team">Timely & Professional</div>
+      </div>
+
+      <span class="section-label">2. Your ready-to-post review (editable):</span>
+      <textarea id="reviewText" class="review-box" aria-label="Generated Review"></textarea>
+
+      <div class="btn-row">
+        <button class="btn-secondary" id="regenBtn">↻ Generate Another</button>
+      </div>
+
+      <button class="btn-primary" id="postBtn">Copy Review & Open Google</button>
+      <div class="status" id="statusMsg"></div>
+
+      <div class="footer">
+        Tap the button above — your review will be copied automatically.<br />
+        Just paste it on Google & submit. Thank you!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_REVIEW_LINK = "https://g.page/r/CXEPDmfZ3bMdEBM/review";
+
+    const openings = [
+      "Had a great experience working with Z A ARCHITECT'S in Kanpur.",
+      "Really impressed with the design quality and professionalism of Z A ARCHITECT'S.",
+      "One of the best architectural firms in Kanpur—truly satisfied with Z A ARCHITECT'S.",
+      "Highly recommend Z A ARCHITECT'S for anyone looking for modern and practical design.",
+      "Working with Architect Zeeshan Ahmad and the Z A ARCHITECT'S team was smooth from start to finish."
+    ];
+
+    const serviceSnippets = {
+      elevation: [
+        "Their 3D elevation design was clean, modern, and stood out completely.",
+        "The exterior facade concept they created gave our building a very premium and balanced look.",
+        "Loved the detailing and material selection in their 3D elevation work."
+      ],
+      interior: [
+        "The interior design was minimalist, functional, and used every inch of space smartly.",
+        "Their interior concepts felt warm, uncluttered, and very thoughtfully planned.",
+        "Great eye for color palettes, lighting, and modern interior detailing."
+      ],
+      planning: [
+        "The floor plan was super practical with great ventilation and natural light.",
+        "Their 2D house planning made maximum use of our plot without wasting any space.",
+        "Every room layout and circulation flow was planned with real-world usability in mind."
+      ],
+      vastu: [
+        "They seamlessly integrated Vastu principles without compromising on modern aesthetics.",
+        "Appreciate how well they balanced Vastu compliance with a contemporary layout.",
+        "Their Vastu-friendly planning gave our family complete peace of mind."
+      ],
+      commercial: [
+        "Their commercial design approach was sharp, functional, and brand-focused.",
+        "The commercial elevation and space planning exceeded our expectations."
+      ],
+      team: [
+        "The team was responsive, patient with revisions, and delivered drawings on time.",
+        "Clear communication, practical site guidance, and zero unnecessary delays.",
+        "Very transparent process and genuine attention to client requirements."
+      ]
+    };
+
+    const closings = [
+      "Definitely recommended!",
+      "Would gladly work with them again on future projects.",
+      "Truly worth trusting for your dream space.",
+      "A reliable and creative team—5 stars!",
+      "Thank you for bringing our vision to life."
+    ];
+
+    const tagContainer = document.getElementById("tagContainer");
+    const reviewBox = document.getElementById("reviewText");
+    const regenBtn = document.getElementById("regenBtn");
+    const postBtn = document.getElementById("postBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function generateReview() {
+      const activeTags = Array.from(tagContainer.querySelectorAll(".tag.active"))
+        .map(el => el.dataset.key);
+
+      const keys = activeTags.length ? activeTags : ["elevation", "team"];
+      const chosenKeys = keys.slice(0, 3);
+
+      const middle = chosenKeys.map(k => pick(serviceSnippets[k])).join(" ");
+      reviewBox.value = `${pick(openings)} ${middle} ${pick(closings)}`;
+      statusMsg.textContent = "";
+    }
+
+    tagContainer.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("tag")) return;
+      e.target.classList.toggle("active");
+      generateReview();
+    });
+
+    regenBtn.addEventListener("click", generateReview);
+
+    postBtn.addEventListener("click", async () => {
+      const text = reviewBox.value.trim();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          reviewBox.select();
+          document.execCommand("copy");
+        }
+        statusMsg.textContent = "✓ Review copied! Opening Google...";
+      } catch (err) {
+        statusMsg.textContent = "Opening Google... (Long-press box to copy if needed)";
+      }
+
+      setTimeout(() => {
+        window.open(GOOGLE_REVIEW_LINK, "_blank");
+      }, 400);
+    });
+
+    generateReview();
+  </script>
+</body>
+</html>
